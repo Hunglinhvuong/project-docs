@@ -1,0 +1,141 @@
+{% extends 'web/base.html' %}
+{% block title %}Quản lý mẫu Word{% endblock %}
+{% block content %}
+<h2 class="mb-4">Quản lý mẫu Word</h2>
+
+<form method="get" class="mb-4">
+  <label class="form-label" for="manage_project_type">Loại hồ sơ đang quản lý</label>
+  <div class="d-flex gap-2">
+    <select class="form-select" id="manage_project_type" name="project_type">
+      {% for type_code, type_name in project_types.items() %}
+      <option value="{{ type_code }}" {% if selected_project_type == type_code %}selected{% endif %}>{{ type_name }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn btn-outline-primary" type="submit">Chọn</button>
+  </div>
+</form>
+
+<div class="row g-4 mb-4">
+  <div class="col-lg-7">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">Tải lên mẫu mới</h5>
+        <form method="post" enctype="multipart/form-data">
+          <div class="row g-3">
+            <input type="hidden" name="project_type" value="{{ selected_project_type }}">
+            <div class="col-md-4">
+              <label class="form-label">Mã tài liệu</label>
+              <input type="text" class="form-control" name="document_code" placeholder="vd: a24">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Tên mẫu</label>
+              <input type="text" class="form-control" name="name" placeholder="Tên hiển thị">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">File DOCX</label>
+              <input type="file" class="form-control" name="template_file" accept=".docx" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="template_project_type">Bộ hồ sơ</label>
+              <select class="form-select" id="template_project_type" name="project_type" required>
+                {% for type_code, type_name in project_types.items() %}
+                <option value="{{ type_code }}">{{ type_name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+          <div class="mt-3 d-flex gap-2">
+            <button class="btn btn-primary" type="submit" name="action" value="upload_template">Tải lên</button>
+            <button class="btn btn-outline-info" type="submit" name="action" value="preview_template">Xem trước DOCX</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">Chỉnh sửa trực tiếp documents.json</h5>
+        <form method="post">
+          <input type="hidden" name="action" value="save_json">
+          <input type="hidden" name="project_type" value="{{ selected_project_type }}">
+          <textarea name="json_config" class="form-control font-monospace" rows="18">{{ documents | tojson(indent=2) }}</textarea>
+          <div class="mt-3">
+            <button class="btn btn-success" type="submit">Lưu cấu hình</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <h5 class="card-title">Thêm loại hồ sơ</h5>
+    <p class="text-muted">Sau khi thêm, chọn loại này khi tải lên các mẫu DOCX tương ứng.</p>
+    <form method="post" class="row g-2 align-items-end">
+      <input type="hidden" name="action" value="add_project_type">
+      <input type="hidden" name="project_type" value="{{ selected_project_type }}">
+      <div class="col-md-4">
+        <label class="form-label" for="type_code">Mã loại</label>
+        <input id="type_code" class="form-control" name="type_code" placeholder="vd: equipment_purchase" pattern="[a-z][a-z0-9_]*" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="type_name">Tên loại hồ sơ</label>
+        <input id="type_name" class="form-control" name="type_name" placeholder="Ví dụ: Mua sắm thiết bị" required>
+      </div>
+      <div class="col-md-2">
+        <button class="btn btn-outline-primary w-100" type="submit">Thêm loại</button>
+      </div>
+    </form>
+    <ul class="mb-0 mt-3">
+      {% for type_code, type_name in project_types.items() %}
+      <li><code>{{ type_code }}</code> — {{ type_name }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+
+{% if preview_text is not none %}
+<div class="card mb-4">
+  <div class="card-body">
+    <h5 class="card-title">Xem trước nội dung DOCX</h5>
+    <div class="border rounded p-3 bg-light">
+      <pre class="mb-0" style="white-space: pre-wrap; font-size: 0.9rem;">{{ preview_text or 'Không có văn bản nào được tìm thấy trong file DOCX.' }}</pre>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<div class="card">
+  <div class="card-body">
+    <h5 class="card-title">Danh sách mẫu hiện có: {{ project_types[selected_project_type] }} (<code>templates_word/{{ selected_project_type }}/</code>)</h5>
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Mã</th>
+            <th>Tên</th>
+            <th>Bộ hồ sơ</th>
+            <th>Template file</th>
+            <th>Enabled</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for code, config in documents.items() %}
+          <tr>
+            <td>{{ code }}</td>
+            <td>{{ config.name }}</td>
+            {% set type_code = config.get('project_type', selected_project_type) %}
+            <td>{{ project_types.get(type_code, type_code) }}</td>
+            <td>{{ config.template }}</td>
+            <td>{{ 'Có' if config.enabled else 'Tắt' }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

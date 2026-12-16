@@ -1,0 +1,341 @@
+{
+  "a06": {
+    "enabled": true,
+    "fields": [
+      "ten_du_an",
+      "quy_mo"
+    ],
+    "name": "a06.PAThietKeTuyen.docx",
+    "template": "a06.PAThietKeTuyen.docx"
+  },
+  "a07": {
+    "enabled": true,
+    "fields": [
+      "ten_du_an",
+      "quy_mo"
+    ],
+    "name": "Tờ trình phê duyệt phương án thiết kế tuyến cáp (PATKT)",
+    "template": "a07. TTr-PD_PATKTuyen.docx"
+  },
+  "a21": {
+    "enabled": true,
+    "fields": [
+      "ten_du_an",
+      "quy_mo",
+      "patkt_date_pd"
+    ],
+    "name": "Nhiệm vụ thiết kế, khảo sát xây dựng",
+    "template": "a21.NhiemVuThietKeKhaoSat.docx"
+  },
+  "a22": {
+    "enabled": true,
+    "fields": [
+      "ten_du_an",
+      "quy_mo",
+      "patkt_date_pd",
+      "nv_date"
+    ],
+    "name": "Tờ trình phê duyệt nhiệm vụ thiết kế, khảo sát",
+    "template": "a22. TTrPD-NhiemVuThietKeKhaoSat.docx"
+  },
+  "a23": {
+    "enabled": true,
+    "fields": [
+      "ten_du_an",
+      "quy_mo",
+      "nv_date",
+      "tvtk_bf_vat",
+      "tvtk_vat",
+      "tvtk_full",
+      "tvtt_bf_vat",
+      "tvtt_vat",
+      "tvtt_full"
+    ],
+    "name": "Tờ trình thẩm định dự toán và kế hoạch lựa chọn nhà thầu",
+    "template": "a23.Ttr-ThamDinhPheDuyetDuToanKeHoachThauTuVan.docx"
+  },
+  "a25": {
+    "enabled": true,
+    "fields": [
+      "ten_du_an",
+      "trinh_khlcnt_tuvan",
+      "tvtk_bf_vat",
+      "tvtk_vat",
+      "tvtk_full",
+      "tvtt_bf_vat",
+      "tvtt_vat",
+      "tvtt_full"
+    ],
+    "name": "Quyết định phê duyệt dự toán và kế hoạch lựa chọn nhà thầu tư vấn",
+    "template": "a25.QD-PheDuyet_DuToan-KHLCNTTV.docx"
+  },
+  "a26": {
+    "enabled": true,
+    "fields": [
+      "ten_du_an",
+      "qdpd_khlcnt_tuvan",
+      "tvtk_congty",
+      "tvtk_diachi",
+      "tvtk_msdn"
+    ],
+    "name": "a26.Ttr-PheDuyetNhaThauThamGiaCDTTuVanThietKeBCKTKT.docx",
+    "template": "a26.Ttr-PheDuyetNhaThauThamGiaCDTTuVanThietKeBCKTKT.docx"
+  },
+  "a27": {
+    "enabled": true,
+    "fields": [
+      "ten_du_an",
+      "qdpd_khlcnt_tuvan",
+      "tvtk_congty",
+      "tvtk_msdn",
+      "tvtk_sdt",
+      "tvtk_diachi",
+      "tvtk_trinh_pdntcdt"
+    ],
+    "name": "a27.QD-PheDuyetNhaThauThamGiaCDTTuVanThietKeBCKTKT.docx",
+    "template": "a27.QD-PheDuyetNhaThauThamGiaCDTTuVanThietKeBCKTKT.docx"
+  },
+  "a28-1": {
+    "enabled": true,
+    "fields": [
+      "ten_du_an",
+      "tvtk_congty",
+      "tvtk_bbtt_date"
+    ],
+    "name": "a28-1.ThuMoiNhaThauThamGiaCDTTuVanThietKeBCKTKT.docx",
+    "template": "a28-1.ThuMoiNhaThauThamGiaCDTTuVanThietKeBCKTKT.docx"
+  },
+  "a28-2": {
+    "enabled": true,
+    "fields": [
+      "ten_du_an",
+      "tvtk_congty",
+      "tvtk_full"
+    ],
+    "name": "a28-2.ThuPhucDapNhaThauThamGiaCDTTuVanThietKeBCKTKT.docx",
+    "template": "a28-2.ThuPhucDapNhaThauThamGiaCDTTuVanThietKeBCKTKT.docx"
+  },
+  "a29": {
+    "enabled": true,
+    "fields": [
+      "ten_du_an",
+      "tvtk_congty",
+      "tvtk_thumoi",
+      "tvtk_bbtt_date",
+      "tvtk_bf_vat",
+      "tvtk_vat",
+      "tvtk_giamdoc",
+      "tvtk_full"
+    ],
+    "name": "a29.BB-TTHD_TuVanThietKeBCKTKT.docx",
+    "template": "a29.BB-TTHD_TuVanThietKeBCKTKT.docx"
+  },
+  "a30": {
+    "enabled": true,
+    "fields": [
+      "ten_du_an",
+      "qdpd_khlcnt_tuvan",
+      "tvtk_thumoi",
+      "tvtk_congty",
+      "tvtk_sdt",
+      "tvtk_diachi",
+      "tvtk_msdn",
+      "quy_mo",
+      "tvtk_bbtt_date",
+      "tvtk_bf_vat",
+      "tvtk_vat",
+      "tvtk_full"
+    ],
+    "name": "a30.Ttr-PheDuyetKQLCNT_TuVanThietKeBCKTKT.docx",
+    "template": "a30.Ttr-PheDuyetKQLCNT_TuVanThietKeBCKTKT.docx"
+  },
+  "a31": {
+    "enabled": true,
+    "fields": [
+      "ten_du_an",
+      "qdpd_khlcnt_tuvan",
+      "tvtk_thumoi",
+      "tvtk_trinh_kqlcnt",
+      "tvtk_congty",
+      "tvtk_sdt",
+      "tvtk_diachi",
+      "tvtk_msdn",
+      "tvtk_bbtt_date",
+      "tvtk_bf_vat",
+      "tvtk_vat",
+      "tvtk_full"
+    ],
+    "name": "a31.QD-PheDuyetKQLCNT_TuVanThietKeBCKTKT.docx",
+    "template": "a31.QD-PheDuyetKQLCNT_TuVanThietKeBCKTKT.docx"
+  },
+  "a32": {
+    "enabled": true,
+    "fields": [
+      "ten_du_an",
+      "tvtk_qdpd_kqlcnt",
+      "tvtk_so_hd",
+      "tvtk_ngay_kyhd",
+      "tvtk_congty",
+      "tvtk_sdt",
+      "tvtk_diachi",
+      "tvtk_msdn",
+      "tvtk_stk",
+      "tvtk_bbtt_date",
+      "tvtk_bf_vat",
+      "tvtk_vat",
+      "tvtk_full"
+    ],
+    "name": "a32.HopDong+PhuLucHopDongTuVanThietKeBCKTKT.docx",
+    "template": "a32.HopDong+PhuLucHopDongTuVanThietKeBCKTKT.docx"
+  },
+  "a41": {
+    "enabled": true,
+    "fields": [
+      "ten_du_an",
+      "qdpd_khlcnt_tuvan",
+      "tvtt_congty",
+      "tvtt_diachi",
+      "tvtt_msdn"
+    ],
+    "name": "a41.ToTrinhPheDuyetNhaThauMoiThamDuChiDinhThauGoiThauTuVanThamTra.docx",
+    "template": "a41.ToTrinhPheDuyetNhaThauMoiThamDuChiDinhThauGoiThauTuVanThamTra.docx"
+  },
+  "a42": {
+    "enabled": true,
+    "fields": [
+      "ten_du_an",
+      "qdpd_khlcnt_tuvan",
+      "tvtt_congty",
+      "tvtt_msdn",
+      "tvtt_sdt",
+      "tvtt_diachi",
+      "tvtt_trinh_pdntcdt"
+    ],
+    "name": "a42.QuyetDinhPheDuyetNhaThauMoiThamDuCdtGoiThauTuVanThamTra.docx",
+    "template": "a42.QuyetDinhPheDuyetNhaThauMoiThamDuCdtGoiThauTuVanThamTra.docx"
+  },
+  "a43-1": {
+    "name": "a43-1.ThuMoiChiDinhThauRutGon+DuThaoHdTvtt.docx",
+    "template": "a43-1.ThuMoiChiDinhThauRutGon+DuThaoHdTvtt.docx",
+    "fields": [
+      "ten_du_an",
+      "tvtt_congty",
+      "tvtt_bbtt_date"
+    ],
+    "enabled": true
+  },
+  "a43-2": {
+    "name": "a43-2.ThuPhucDapHdTvtt.docx",
+    "template": "a43-2.ThuPhucDapHdTvtt.docx",
+    "fields": [
+      "ten_du_an",
+      "tvtt_congty",
+      "tvtt_full"
+    ],
+    "enabled": true
+  },
+  "a44": {
+    "name": "a44.BienBanThuongThaoHopDongTuVanThamTra.docx",
+    "template": "a44.BienBanThuongThaoHopDongTuVanThamTra.docx",
+    "fields": [
+      "ten_du_an",
+      "tvtt_congty",
+      "tvtt_thumoi",
+      "tvtt_bbtt_date",
+      "tvtt_bf_vat",
+      "tvtt_vat",
+      "tvtt_giamdoc",
+      "tvtt_full"
+    ],
+    "enabled": true
+  },
+  "a45": {
+    "name": "a45.ToTrinhPheDuyetKetQuaChiDinhThauVaKyKetHopDongGoiThauTuVanThamTra.docx",
+    "template": "a45.ToTrinhPheDuyetKetQuaChiDinhThauVaKyKetHopDongGoiThauTuVanThamTra.docx",
+    "fields": [
+      "ten_du_an",
+      "qdpd_khlcnt_tuvan",
+      "tvtt_thumoi",
+      "tvtt_congty",
+      "tvtt_sdt",
+      "tvtt_diachi",
+      "tvtt_msdn",
+      "quy_mo",
+      "tvtt_bbtt_date",
+      "tvtt_bf_vat",
+      "tvtt_vat",
+      "tvtt_full"
+    ],
+    "enabled": true
+  },
+  "a46": {
+    "name": "a46.QuyetDinhPheDuyetKetQuaLcntGoiThauTuVanThamTra.docx",
+    "template": "a46.QuyetDinhPheDuyetKetQuaLcntGoiThauTuVanThamTra.docx",
+    "fields": [
+      "ten_du_an",
+      "qdpd_khlcnt_tuvan",
+      "tvtt_thumoi",
+      "tvtt_trinh_kqlcnt",
+      "tvtt_congty",
+      "tvtt_sdt",
+      "tvtt_diachi",
+      "tvtt_msdn",
+      "tvtt_bbtt_date",
+      "tvtt_bf_vat",
+      "tvtt_vat",
+      "tvtt_full"
+    ],
+    "enabled": true
+  },
+  "a47": {
+    "name": "a47.HopDong+PhuLucHopDongTuVanThamTra.docx",
+    "template": "a47.HopDong+PhuLucHopDongTuVanThamTra.docx",
+    "fields": [
+      "ten_du_an",
+      "tvtt_qdpd_kqlcnt",
+      "tvtt_so_hd",
+      "tvtt_ngay_kyhd",
+      "tvtt_congty",
+      "tvtt_sdt",
+      "tvtt_diachi",
+      "tvtt_msdn",
+      "tvtt_stk",
+      "tvtt_bbtt_date",
+      "tvtt_bf_vat",
+      "tvtt_vat",
+      "tvtt_full"
+    ],
+    "enabled": true
+  },
+  "a52": {
+    "name": "a52.ToTrinhThamDinh,PheDuyetBaoCaoKt-KtDtxdVaKeHoachLcnt.docx",
+    "template": "a52.ToTrinhThamDinh,PheDuyetBaoCaoKt-KtDtxdVaKeHoachLcnt.docx",
+    "fields": [
+      "ten_du_an",
+      "tvtk_congty",
+      "tvtt_congty",
+      "dutoan_tmdt",
+      "quy_mo",
+      "tvtk_full",
+      "tvtk_qdpd_kqlcnt",
+      "tvtt_full",
+      "tvtt_qdpd_kqlcnt",
+      "dutoan_tv_bf",
+      "dutoan_dp",
+      "dutoan_khlcnt",
+      "tvmt_bf_vat",
+      "tvmt_vat",
+      "tvmt_full",
+      "tc_bf_vat",
+      "tc_vat",
+      "tc_full",
+      "tvgs_bf_vat",
+      "tvgs_vat",
+      "tvgs_full",
+      "tvkt_bf_vat",
+      "tvkt_vat",
+      "tvkt_full"
+    ],
+    "enabled": true
+  }
+}

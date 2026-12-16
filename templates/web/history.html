@@ -1,0 +1,29 @@
+{% extends 'web/base.html' %}
+{% block title %}Lịch sử thay đổi{% endblock %}
+{% block content %}
+<h2 class="mb-4">Lịch sử thay đổi - {{ project.project_name }}</h2>
+<div class="table-responsive">
+  <table class="table table-bordered table-striped">
+    <thead class="table-light">
+      <tr>
+        <th>Thời gian</th>
+        <th>Trường thay đổi</th>
+        <th>Dữ liệu cũ</th>
+        <th>Dữ liệu mới</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for record in history %}
+      <tr>
+        <td>{{ record.changed_at }}</td>
+        <td>{{ record.changed_fields_json }}</td>
+        <td>{{ record.old_data_json[:200] }}</td>
+        <td>{{ record.new_data_json[:200] }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4" class="text-center text-muted">Chưa có lịch sử thay đổi.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

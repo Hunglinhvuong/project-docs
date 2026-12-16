@@ -1,0 +1,7 @@
+Flask==3.0.3
+Jinja2==3.1.4
+python-docx==1.1.2
+docxtpl==0.19.0
+openpyxl==3.1.5
+num2words==0.5.13
+pytest==8.3.2

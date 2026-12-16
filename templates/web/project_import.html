@@ -1,0 +1,52 @@
+{% extends 'web/base.html' %}
+{% block title %}Nhập dự án từ CSV/JSON{% endblock %}
+{% block content %}
+<h2 class="mb-4">Nhập dự án từ CSV hoặc JSON</h2>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <p>Chọn tệp UTF-8. Mỗi bản ghi phải có <code>project_code</code> và <code>project_name</code>; các dữ liệu còn lại dùng tên biến khai báo trong <code>config/&lt;mã_loại&gt;/field_mapping.json</code>. Có thể thêm <code>project_type</code> để chỉ định loại hồ sơ.</p>
+    <p class="mb-3">CSV dùng dòng tiêu đề, ví dụ: <code>project_code,project_name,ten_du_an,quy_mo,nv_date</code>. JSON hỗ trợ một object, mảng object, object có khóa <code>projects</code>, hoặc JSON export từ ứng dụng.</p>
+    <p>Ngày có thể nhập theo <code>YYYY-MM-DD</code>, <code>DD/MM/YYYY</code> hoặc <code>DD-MM-YYYY</code>. Giá trị tiền nhập dưới dạng số.</p>
+    <form method="post" enctype="multipart/form-data">
+      <div class="row g-2 align-items-end">
+        <div class="col-md-9">
+          <label class="form-label" for="import_file">Tệp dữ liệu (tối đa 5 MB)</label>
+          <input class="form-control" id="import_file" type="file" name="import_file" accept=".csv,.json" required>
+        </div>
+        <div class="col-md-3">
+          <button class="btn btn-primary w-100" type="submit">Nhập dự án</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% if result is not none %}
+<div class="alert {% if result.errors %}alert-warning{% else %}alert-success{% endif %}">
+  Hoàn tất: tạo mới {{ result.created }} dự án, cập nhật {{ result.updated }} dự án.
+  {% if result.errors %}{{ result.errors|length }} bản ghi không xử lý được.{% endif %}
+</div>
+{% if result.errors %}
+<div class="card">
+  <div class="card-body">
+    <h5 class="card-title">Chi tiết bản ghi lỗi</h5>
+    <div class="table-responsive">
+      <table class="table table-sm table-bordered mb-0">
+        <thead><tr><th>Dòng / bản ghi</th><th>Mã dự án</th><th>Lý do</th></tr></thead>
+        <tbody>
+          {% for error in result.errors %}
+          <tr>
+            <td>{{ error.row }}</td>
+            <td>{{ error.project_code or '—' }}</td>
+            <td>{{ error.message }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endif %}
+{% endif %}
+{% endblock %}

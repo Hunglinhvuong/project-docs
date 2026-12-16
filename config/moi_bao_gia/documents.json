@@ -1,0 +1,126 @@
+{
+  "01_thu_moi_bat_dau": {
+    "name": "Thư mời bắt đầu",
+    "template": "1.ThuMoiBatDau.docx",
+    "fields": [
+      "ten_pa",
+      "doitac3"
+    ],
+    "enabled": true
+  },
+  "02_ttr_chu_truong": {
+    "name": "Tờ trình chủ trương",
+    "template": "2.TtrChuTruong.docx",
+    "fields": [
+      "ten_pa",
+      "quy_mo",
+      "ttct_chiphi_full",
+      "ttct_chiphi_full_words_legal"
+    ],
+    "enabled": true
+  },
+  "02_1_qd_giao_chi_phi": {
+    "name": "Quyết định giao chi phí",
+    "template": "2_1.QD-GiaoChiPhi.docx",
+    "fields": [
+      "ten_pa",
+      "ttct_so"
+    ],
+    "enabled": true
+  },
+  "03_quyen_phuong_an": {
+    "name": "Quyền phương án",
+    "template": "3.QuyenPhuongAn.docx",
+    "fields": [
+      "ten_pa",
+      "quy_mo",
+      "ttct_so",
+      "qd_giaochiphi",
+      "dt_bf_vat",
+      "dt_vat",
+      "dt_full"
+    ],
+    "enabled": true
+  },
+  "03_1_ttr_tham_dinh_phuong_an": {
+    "name": "Tờ trình thẩm định phương án",
+    "template": "3_1.ToTrinhThamDinhPhuongAn.docx",
+    "fields": [
+      "ten_pa",
+      "quy_mo",
+      "ttct_so",
+      "qd_giaochiphi",
+      "dt_bf_vat",
+      "dt_vat",
+      "dt_full"
+    ],
+    "enabled": true
+  },
+  "06_1_thu_moi_bao_gia_dt1": {
+    "name": "Thư mời báo giá đối tác số 1",
+    "template": "6_1.ThuMoiGuiDoiTac-So1.docx",
+    "fields": [
+      "ten_pa",
+      "doitac1"
+    ],
+    "enabled": true
+  },
+  "06_2_thu_moi_bao_gia_dt2": {
+    "name": "Thư mời báo giá đối tác số 2",
+    "template": "6_2.ThuMoiGuiDoiTac-So2.docx",
+    "fields": [
+      "ten_pa",
+      "doitac2"
+    ],
+    "enabled": true
+  },
+  "06_3_thu_moi_bao_gia_dt3": {
+    "name": "Thư mời báo giá đối tác số 3",
+    "template": "6_3.ThuMoiGuiDoiTac-So3.docx",
+    "fields": [
+      "ten_pa",
+      "doitac3"
+    ],
+    "enabled": true
+  },
+  "07_1_bao_cao_xet_bao_gia": {
+    "name": "Báo cáo xét báo giá",
+    "template": "7_1.BC_XetBaoGia.docx",
+    "fields": [
+      "ten_pa",
+      "qd_pdpa",
+      "doitac1",
+      "doitac2",
+      "doitac3"
+    ],
+    "enabled": true
+  },
+  "07_2_bao_cao_nang_luc_ncc": {
+    "name": "Báo cáo đánh giá năng lực ncc",
+    "template": "7_2.BaoCaoNangLucNCCTrungThau.docx",
+    "fields": [
+      "ten_pa",
+      "qd_pdpa",
+      "doitac3",
+      "quy_mo",
+      "doitac3"
+    ],
+    "enabled": true
+  },
+  "07_1_ttr_phe_duyet_kqlcncc": {
+    "name": "Tờ trình phê duyệt kết quả lựa chọn ncc",
+    "template": "8_1.ToTrinhPheDuyetKQLCDoiTac.docx",
+    "fields": [
+      "ten_pa",
+      "bc_xetgia",
+      "bc_nangluc",
+      "qd_giaochiphi",
+      "qd_pdpa",
+      "doitac3",
+      "kq_full",
+      "kq_bf_vat",
+      "kq_vat"
+    ],
+    "enabled": true
+  }
+}

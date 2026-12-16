@@ -1,0 +1,731 @@
+{
+  "ten_du_an": {
+    "label": "Tên dự án",
+    "source": "ten_du_an",
+    "type": "text",
+    "required": true,
+    "format": "plain"
+  },
+  "quy_mo": {
+    "label": "Quy mô dự án",
+    "source": "quy_mo",
+    "type": "text",
+    "required": true,
+    "format": "plain"
+  },
+  "patkt_date": {
+    "label": "Ngày lập PATKT",
+    "source": "patkt_date",
+    "type": "date",
+    "required": false,
+    "format": "vn_long"
+  },
+  "patkt_date_pd": {
+    "label": "Ngày phê duyệt PATKT",
+    "source": "patkt_date_pd",
+    "type": "date",
+    "required": false,
+    "format": "vn_long"
+  },
+  "nv_date": {
+    "label": "Ngày lập nhiệm vụ BCKTKT",
+    "source": "nv_date",
+    "type": "date",
+    "required": false,
+    "format": "vn_long"
+  },
+  "nv_date_pd": {
+    "label": "Ngày phê duyệt nhiệm vụ BCKTKT",
+    "source": "nv_date_pd",
+    "type": "date",
+    "required": false,
+    "format": "vn_long"
+  },
+  "trinh_khlcnt_tuvan": {
+    "label": "Tờ trình phê duyệt KHLCNT tư vấn legal",
+    "source": "trinh_khlcnt_tuvan",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "qdpd_khlcnt_tuvan": {
+    "label": "Quyết định pd KHLCNT tư vấn",
+    "source": "qdpd_khlcnt_tuvan",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvtk_congty": {
+    "label": "TV KSXD tên công ty",
+    "source": "tvtk_congty",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvtk_diachi": {
+    "label": "TV KSXD địa chỉ",
+    "source": "tvtk_diachi",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvtk_msdn": {
+    "label": "TV KSXD mã số doanh nghiệp",
+    "source": "tvtk_msdn",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvtk_sdt": {
+    "label": "TV KSXD số điện thoại",
+    "source": "tvtk_sdt",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvtk_stk": {
+    "label": "TV KSXD tài khoản ngân hàng",
+    "source": "tvtk_stk",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvtk_giamdoc": {
+    "label": "TV KSXD Giám đốc",
+    "source": "tvtk_giamdoc",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "dutoan_tmdt": {
+    "label": "Trình PD BCKTKT: Tổng mức đầu tư",
+    "source": "dutoan_tmdt",
+    "type": "currency",
+    "required": false,
+    "format": "vi-VN",
+    "display_modes": ["number", "words", "number_and_words"]
+  },
+  "dutoan_tv_bf": {
+    "label": "Trình PD BCKTKT: Tư vấn trước khi phê duyệt",
+    "source": "dutoan_tv_bf",
+    "type": "currency",
+    "required": false,
+    "format": "vi-VN",
+    "display_modes": ["number", "words", "number_and_words"]
+  },
+  "dutoan_dp": {
+    "label": "Trình PD BCKTKT: Dự phòng",
+    "source": "dutoan_dp",
+    "type": "currency",
+    "required": false,
+    "format": "vi-VN",
+    "display_modes": ["number", "words", "number_and_words"]
+  },
+  "dutoan_khlcnt": {
+    "label": "Trình PD BCKTKT: Tổng KH LCNT",
+    "source": "dutoan_dp",
+    "type": "currency",
+    "required": false,
+    "format": "vi-VN",
+    "display_modes": ["number", "words", "number_and_words"]
+  },
+  "qdpd_bcktkt": {
+    "label": "Quyết định pd BCKTKT và KHLCNT legal",
+    "source": "qdpd_bcktkt",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvtk_bf_vat": {
+    "label": "Tư vấn thiết kế trước VAT",
+    "source": "tvtk_bf_vat",
+    "type": "currency",
+    "required": false,
+    "format": "vi-VN",
+    "display_modes": ["number", "words", "number_and_words"]
+  },
+  "tvtk_vat": {
+    "label": "Tư vấn thiết kế VAT",
+    "source": "tvtk_vat",
+    "type": "currency",
+    "required": false,
+    "format": "vi-VN",
+    "display_modes": ["number", "words", "number_and_words"]
+  },
+  "tvtk_full": {
+    "label": "Tư vấn thiết kế sau VAT",
+    "source": "tvtk_full",
+    "type": "currency",
+    "required": false,
+    "format": "vi-VN",
+    "display_modes": ["number", "words", "number_and_words"]
+  },
+  "tvtk_trinh_ntcdt": {
+    "label": "TV KSXD trình pd nhà thầu tham gia legal",
+    "source": "tvtk_trinh_pdntcdt",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvtk_qdpd_ntcdt": {
+    "label": "TV KSXD quyết định phê duyệt nhà thầu tham gia cdt legal",
+    "source": "tvtk_qdpd_ntcdt",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvtk_thumoi": {
+    "label": "TV KSXD thư mời legal",
+    "source": "tvtk_thumoi",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvtk_bbtt_date": {
+    "label": "TV KSXD ngày biên bản thương thảo",
+    "source": "tvtk_bbtt_date",
+    "type": "date",
+    "required": false,
+    "format": "vn_long"
+  },
+  "tvtk_trinh_kqlcnt": {
+    "label": "TV KSXD trình pd kqlcnt legal",
+    "source": "tvtk_trinh_kqlcnt",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvtk_qdpd_kqlcnt": {
+    "label": "TV KSXD quyết định phê duyệt KQLCNT legal",
+    "source": "tvtk_qdpd_kqlcnt",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvtk_so_hd": {
+    "label": "TV KSXD số hợp đồng",
+    "source": "tvtk_so_hd",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvtk_ngayhd_date": {
+    "label": "TV KSXD ngày ký hợp đồng",
+    "source": "tvtk_ngayhd_date",
+    "type": "date",
+    "required": false,
+    "format": "vn_long"
+  },
+  "tvtt_congty": {
+    "label": "TVTT tên công ty",
+    "source": "tvtt_congty",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvtt_diachi": {
+    "label": "TVTT địa chỉ",
+    "source": "tvtt_diachi",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvtt_msdn": {
+    "label": "TVTT mã số doanh nghiệp",
+    "source": "tvtt_msdn",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvtt_sdt": {
+    "label": "TVTT số điện thoại",
+    "source": "tvtt_sdt",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvtt_stk": {
+    "label": "TVTT tài khoản ngân hàng",
+    "source": "tvtt_stk",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvtt_giamdoc": {
+    "label": "TVTT Giám đốc",
+    "source": "tvtt_giamdoc",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvtt_bf_vat": {
+    "label": "Tư vấn thẩm tra trước VAT",
+    "source": "tvtt_bf_vat",
+    "type": "currency",
+    "required": false,
+    "format": "vi-VN",
+    "display_modes": ["number", "words", "number_and_words"]
+  },
+  "tvtt_vat": {
+    "label": "Tư vấn thẩm tra VAT",
+    "source": "tvtt_vat",
+    "type": "currency",
+    "required": false,
+    "format": "vi-VN",
+    "display_modes": ["number", "words", "number_and_words"]
+  },
+  "tvtt_full": {
+    "label": "Tư vấn thẩm tra sau VAT",
+    "source": "tvtt_full",
+    "type": "currency",
+    "required": false,
+    "format": "vi-VN",
+    "display_modes": ["number", "words", "number_and_words"]
+  },
+  "tvtt_trinh_ntcdt": {
+    "label": "TVTT trình pd nhà thầu tham gia legal",
+    "source": "tvtt_trinh_pdntcdt",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvtt_qdpd_ntcdt": {
+    "label": "TVTT quyết định phê duyệt nhà thầu tham gia cdt legal",
+    "source": "tvtt_qdpd_ntcdt",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvtt_thumoi": {
+    "label": "TVTT thư mời legal",
+    "source": "tvtt_thumoi",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvtt_bbtt_date": {
+    "label": "TVTT ngày biên bản thương thảo",
+    "source": "tvtt_bbtt_date",
+    "type": "date",
+    "required": false,
+    "format": "vn_long"
+  },
+  "tvtt_trinh_kqlcnt": {
+    "label": "TVTT trình pd kqlcnt legal",
+    "source": "tvtt_trinh_kqlcnt",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvtt_qdpd_kqlcnt": {
+    "label": "TVTT quyết định phê duyệt KQLCNT legal",
+    "source": "tvtt_qdpd_kqlcnt",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvtt_so_hd": {
+    "label": "TVTT số hợp đồng",
+    "source": "tvtt_so_hd",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvtt_ngayhd_date": {
+    "label": "TVTT ngày ký hợp đồng",
+    "source": "tvtt_ngayhd_date",
+    "type": "date",
+    "required": false,
+    "format": "vn_long"
+  },
+  "tvmt_congty": {
+    "label": "tvmt tên công ty",
+    "source": "tvmt_congty",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvmt_diachi": {
+    "label": "tvmt địa chỉ",
+    "source": "tvmt_diachi",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvmt_msdn": {
+    "label": "tvmt mã số doanh nghiệp",
+    "source": "tvmt_msdn",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvmt_sdt": {
+    "label": "tvmt số điện thoại",
+    "source": "tvmt_sdt",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvmt_stk": {
+    "label": "tvmt tài khoản ngân hàng",
+    "source": "tvmt_stk",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvmt_bf_vat": {
+    "label": "Tư vấn mời thầu trước VAT",
+    "source": "tvmt_bf_vat",
+    "type": "currency",
+    "required": false,
+    "format": "vi-VN",
+    "display_modes": ["number", "words", "number_and_words"]
+  },
+  "tvmt_vat": {
+    "label": "Tư vấn mời thầu VAT",
+    "source": "tvmt_vat",
+    "type": "currency",
+    "required": false,
+    "format": "vi-VN",
+    "display_modes": ["number", "words", "number_and_words"]
+  },
+  "tvmt_full": {
+    "label": "Tư vấn mời thầu sau VAT",
+    "source": "tvmt_full",
+    "type": "currency",
+    "required": false,
+    "format": "vi-VN",
+    "display_modes": ["number", "words", "number_and_words"]
+  },
+  "tvmt_trinh_ntcdt": {
+    "label": "tvmt trình pd nhà thầu tham gia legal",
+    "source": "tvmt_trinh_pdntcdt",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvmt_qdpd_ntcdt": {
+    "label": "tvmt quyết định phê duyệt nhà thầu tham gia cdt legal",
+    "source": "tvmt_qdpd_ntcdt",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvmt_thumoi": {
+    "label": "tvmt thư mời legal",
+    "source": "tvmt_thumoi",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvmt_bbtt_date": {
+    "label": "tvmt ngày biên bản thương thảo",
+    "source": "tvmt_bbtt_date",
+    "type": "date",
+    "required": false,
+    "format": "vn_long"
+  },
+  "tvmt_trinh_kqlcnt": {
+    "label": "tvmt trình pd kqlcnt legal",
+    "source": "tvmt_trinh_kqlcnt",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvmt_qdpd_kqlcnt": {
+    "label": "tvmt quyết định phê duyệt KQLCNT legal",
+    "source": "tvmt_qdpd_kqlcnt",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvmt_so_hd": {
+    "label": "tvmt số hợp đồng",
+    "source": "tvmt_so_hd",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvmt_ngayhd_date": {
+    "label": "tvmt ngày ký hợp đồng",
+    "source": "tvmt_ngayhd_date",
+    "type": "date",
+    "required": false,
+    "format": "vn_long"
+  },
+    "tvgs_congty": {
+    "label": "tvgs tên công ty",
+    "source": "tvgs_congty",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvgs_diachi": {
+    "label": "tvgs địa chỉ",
+    "source": "tvgs_diachi",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvgs_msdn": {
+    "label": "tvgs mã số doanh nghiệp",
+    "source": "tvgs_msdn",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvgs_sdt": {
+    "label": "tvgs số điện thoại",
+    "source": "tvgs_sdt",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvgs_stk": {
+    "label": "tvgs tài khoản ngân hàng",
+    "source": "tvgs_stk",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvgs_bf_vat": {
+    "label": "Tư vấn giám sát trước VAT",
+    "source": "tvgs_bf_vat",
+    "type": "currency",
+    "required": false,
+    "format": "vi-VN",
+    "display_modes": ["number", "words", "number_and_words"]
+  },
+  "tvgs_vat": {
+    "label": "Tư vấn giám sát VAT",
+    "source": "tvgs_vat",
+    "type": "currency",
+    "required": false,
+    "format": "vi-VN",
+    "display_modes": ["number", "words", "number_and_words"]
+  },
+  "tvgs_full": {
+    "label": "Tư vấn giám sát sau VAT",
+    "source": "tvgs_full",
+    "type": "currency",
+    "required": false,
+    "format": "vi-VN",
+    "display_modes": ["number", "words", "number_and_words"]
+  },
+  "tvgs_trinh_ntcdt": {
+    "label": "tvgs trình pd nhà thầu tham gia legal",
+    "source": "tvgs_trinh_pdntcdt",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvgs_qdpd_ntcdt": {
+    "label": "tvgs quyết định phê duyệt nhà thầu tham gia cdt legal",
+    "source": "tvgs_qdpd_ntcdt",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvgs_thumoi": {
+    "label": "tvgs thư mời legal",
+    "source": "tvgs_thumoi",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvgs_bbtt_date": {
+    "label": "tvgs ngày biên bản thương thảo",
+    "source": "tvgs_bbtt_date",
+    "type": "date",
+    "required": false,
+    "format": "vn_long"
+  },
+  "tvgs_trinh_kqlcnt": {
+    "label": "tvgs trình pd kqlcnt legal",
+    "source": "tvgs_trinh_kqlcnt",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvgs_qdpd_kqlcnt": {
+    "label": "tvgs quyết định phê duyệt KQLCNT legal",
+    "source": "tvgs_qdpd_kqlcnt",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvgs_so_hd": {
+    "label": "tvgs số hợp đồng",
+    "source": "tvgs_so_hd",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvgs_ngayhd_date": {
+    "label": "tvgs ngày ký hợp đồng",
+    "source": "tvgs_ngayhd_date",
+    "type": "date",
+    "required": false,
+    "format": "vn_long"
+  },
+    "tvkt_congty": {
+    "label": "tvkt tên công ty",
+    "source": "tvkt_congty",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvkt_diachi": {
+    "label": "tvkt địa chỉ",
+    "source": "tvkt_diachi",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvkt_msdn": {
+    "label": "tvkt mã số doanh nghiệp",
+    "source": "tvkt_msdn",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvkt_sdt": {
+    "label": "tvkt số điện thoại",
+    "source": "tvkt_sdt",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvkt_stk": {
+    "label": "tvkt tài khoản ngân hàng",
+    "source": "tvkt_stk",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvkt_bf_vat": {
+    "label": "Tư vấn kiểm toán trước VAT",
+    "source": "tvkt_bf_vat",
+    "type": "currency",
+    "required": false,
+    "format": "vi-VN",
+    "display_modes": ["number", "words", "number_and_words"]
+  },
+  "tvkt_vat": {
+    "label": "Tư vấn kiểm toán VAT",
+    "source": "tvkt_vat",
+    "type": "currency",
+    "required": false,
+    "format": "vi-VN",
+    "display_modes": ["number", "words", "number_and_words"]
+  },
+  "tvkt_full": {
+    "label": "Tư vấn kiểm toán sau VAT",
+    "source": "tvkt_full",
+    "type": "currency",
+    "required": false,
+    "format": "vi-VN",
+    "display_modes": ["number", "words", "number_and_words"]
+  },
+  "tvkt_qdpd_kqlcnt": {
+    "label": "tvkt quyết định phê duyệt KQLCNT legal",
+    "source": "tvkt_qdpd_kqlcnt",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvkt_so_hd": {
+    "label": "tvkt số hợp đồng",
+    "source": "tvkt_so_hd",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tvkt_ngayhd_date": {
+    "label": "tvkt ngày ký hợp đồng",
+    "source": "tvkt_ngayhd_date",
+    "type": "date",
+    "required": false,
+    "format": "vn_long"
+  },
+    "tc_congty": {
+    "label": "tc tên công ty",
+    "source": "tc_congty",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tc_diachi": {
+    "label": "tc địa chỉ",
+    "source": "tc_diachi",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tc_msdn": {
+    "label": "tc mã số doanh nghiệp",
+    "source": "tc_msdn",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tc_sdt": {
+    "label": "tc số điện thoại",
+    "source": "tc_sdt",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tc_stk": {
+    "label": "tc tài khoản ngân hàng",
+    "source": "tc_stk",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tc_bf_vat": {
+    "label": "Thi công trước VAT",
+    "source": "tc_bf_vat",
+    "type": "currency",
+    "required": false,
+    "format": "vi-VN",
+    "display_modes": ["number", "words", "number_and_words"]
+  },
+  "tc_vat": {
+    "label": "Thi công VAT",
+    "source": "tc_vat",
+    "type": "currency",
+    "required": false,
+    "format": "vi-VN",
+    "display_modes": ["number", "words", "number_and_words"]
+  },
+  "tc_full": {
+    "label": "Thi công sau VAT",
+    "source": "tc_full",
+    "type": "currency",
+    "required": false,
+    "format": "vi-VN",
+    "display_modes": ["number", "words", "number_and_words"]
+  },
+  "tc_qdpd_kqlcnt": {
+    "label": "tc quyết định phê duyệt KQLCNT legal",
+    "source": "tc_qdpd_kqlcnt",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tc_so_hd": {
+    "label": "tc số hợp đồng",
+    "source": "tc_so_hd",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "tc_ngayhd_date": {
+    "label": "tc ngày ký hợp đồng",
+    "source": "tc_ngayhd_date",
+    "type": "date",
+    "required": false,
+    "format": "vn_long"
+  }
+}

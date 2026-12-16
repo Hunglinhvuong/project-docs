@@ -1,0 +1,54 @@
+{% extends 'web/base.html' %}
+{% block title %}Danh sách dự án{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Danh sách dự án</h2>
+  <div class="d-flex gap-2">
+    <a href="/projects/import" class="btn btn-outline-primary">Nhập CSV/JSON</a>
+    <a href="/projects/new" class="btn btn-primary">Tạo dự án mới</a>
+  </div>
+</div>
+
+<form class="row g-2 mb-4" method="get">
+  <div class="col-md-8">
+    <input type="text" class="form-control" name="q" value="{{ q }}" placeholder="Tìm kiếm theo mã dự án hoặc tên dự án">
+  </div>
+  <div class="col-md-4">
+    <button class="btn btn-outline-primary w-100" type="submit">Tìm kiếm</button>
+  </div>
+</form>
+
+<div class="table-responsive">
+  <table class="table table-bordered table-striped align-middle">
+    <thead class="table-light">
+      <tr>
+        <th>Mã dự án</th>
+        <th>Tên dự án</th>
+        <th>Loại hồ sơ</th>
+        <th>Ngày tạo</th>
+        <th>Ngày cập nhật</th>
+        <th>Trạng thái hồ sơ</th>
+        <th>Thao tác</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for project in projects %}
+      <tr>
+        <td>{{ project.project_code }}</td>
+        <td>{{ project.project_name }}</td>
+        <td>{{ project_types.get(project.project_type, project.project_type) }}</td>
+        <td>{{ project.created_at[:10] if project.created_at else '' }}</td>
+        <td>{{ project.updated_at[:10] if project.updated_at else '' }}</td>
+        <td><span class="badge bg-success">Active</span></td>
+        <td>
+          <a href="/projects/{{ project.id }}" class="btn btn-sm btn-outline-primary">Xem</a>
+          <a href="/projects/{{ project.id }}/edit" class="btn btn-sm btn-outline-secondary">Sửa</a>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7" class="text-center text-muted">Chưa có dự án nào.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

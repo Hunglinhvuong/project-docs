@@ -1,0 +1,31 @@
+{% extends 'web/base.html' %}
+{% block title %}Lịch sử phiên bản{% endblock %}
+{% block content %}
+<h2 class="mb-4">Lịch sử phiên bản - {{ document_code }}</h2>
+<div class="table-responsive">
+  <table class="table table-bordered table-striped">
+    <thead class="table-light">
+      <tr>
+        <th>Phiên bản</th>
+        <th>Đường dẫn</th>
+        <th>Data hash</th>
+        <th>Template hash</th>
+        <th>Ngày tạo</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for version in versions %}
+      <tr>
+        <td>v{{ '%03d' % version.version }}</td>
+        <td>{{ version.file_path }}</td>
+        <td>{{ version.data_hash[:12] }}</td>
+        <td>{{ version.template_hash[:12] }}</td>
+        <td>{{ version.created_at }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5" class="text-center text-muted">Chưa có phiên bản nào.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

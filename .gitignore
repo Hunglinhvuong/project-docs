@@ -1,0 +1,44 @@
+# --- Hệ điều hành Linux & Trình soạn thảo ---
+*~
+*.swp
+*.swo
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+.vscode/
+.idea/
+
+# --- Môi trường ảo & Python ---
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+
+# --- Flask & Instance ---
+instance/
+.webassets-cache
+*.db
+*.sqlite
+*.sqlite3
+
+# --- Biến môi trường & Bảo mật ---
+.env
+.env.*
+.flaskenv
+!.env.example
+*.pem
+*.key
+
+# --- Log, Cache & Testing ---
+*.log
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/

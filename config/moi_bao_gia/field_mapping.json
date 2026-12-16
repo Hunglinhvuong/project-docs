@@ -1,0 +1,135 @@
+{
+  "ten_pa": {
+    "label": "Tên dự án/phương án",
+    "source": "ten_pa",
+    "type": "text",
+    "required": true,
+    "format": "plain"
+  },
+  "quy_mo": {
+    "label": "Quy mô",
+    "source": "quy_mo",
+    "type": "text",
+    "required": true,
+    "format": "plain"
+  },
+  "ttct_chiphi_full": {
+    "label": "Tổng chi phí chủ trương",
+    "source": "ttct_chiphi_full",
+    "type": "currency",
+    "required": false,
+    "format": "vi-VN",
+    "display_modes": ["number", "words", "number_and_words"]
+  },
+  "ttct_so": {
+    "label": "Tờ trình phê duyệt chủ trương",
+    "source": "ttct_so",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "qd_giaochiphi": {
+    "label": "Số/quyết định giao chi phí",
+    "source": "qd_giaochiphi",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "dt_bf_vat": {
+    "label": "Dự toán trước VAT (bằng số)",
+    "source": "dt_bf_vat",
+    "type": "currency",
+    "required": false,
+    "format": "vi-VN",
+    "display_modes": ["number", "words", "number_and_words"]
+  },
+    "dt_vat": {
+    "label": "Thuế VAT",
+    "source": "dt_vat",
+    "type": "currency",
+    "required": false,
+    "format": "vi-VN",
+    "display_modes": ["number", "words", "number_and_words"]
+  },
+  "dt_full": {
+    "label": "Dự toán sau VAT (bằng số)",
+    "source": "dt_full",
+    "type": "currency",
+    "required": false,
+    "format": "vi-VN",
+    "display_modes": ["number", "words", "number_and_words"]
+  },
+  "tttd_so": {
+    "label": "Tờ trình thẩm định phương án legal",
+    "source": "tttd_so",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "qd_pdpa": {
+    "label": "Quyết định phê duyệt phương án legal",
+    "source": "qd_pdpa",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "doitac1": {
+    "label": "Đối tác số 1",
+    "source": "doitac1",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "doitac2": {
+    "label": "Đối tác số 2",
+    "source": "doitac2",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "doitac3": {
+    "label": "Đối tác số 3 - trúng thầu",
+    "source": "doitac3",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "bc_xetgia": {
+    "label": "Số báo cáo xét giá legal",
+    "source": "bc_xetgia",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "bc_nangluc": {
+    "label": "Số báo cáo năng lực ncc legal",
+    "source": "bc_nangluc",
+    "type": "text",
+    "required": false,
+    "format": "plain"
+  },
+  "kq_bf_vat": {
+    "label": "Giá trình trúng thầu trước VAT",
+    "source": "kq_bf_vat",
+    "type": "currency",
+    "required": false,
+    "format": "vi-VN",
+    "display_modes": ["number", "words", "number_and_words"]
+  },
+    "kq_vat": {
+    "label": "Giá trình trúng thầu VAT",
+    "source": "kq_vat",
+    "type": "currency",
+    "required": false,
+    "format": "vi-VN",
+    "display_modes": ["number", "words", "number_and_words"]
+  },
+  "kq_full": {
+    "label": "Giá trình trúng thầu sau VAT",
+    "source": "kq_full",
+    "type": "currency",
+    "required": false,
+    "format": "vi-VN",
+    "display_modes": ["number", "words", "number_and_words"]
+  }
+}

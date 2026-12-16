@@ -1,0 +1,2 @@
+- Mặc dù VS Code đang chạy trên Windows, mọi lệnh terminal và kiểm thử phải chạy bằng cú pháp Linux (bash) trong môi trường WSL.
+- Tránh dùng lệnh PowerShell hoặc cmd.
