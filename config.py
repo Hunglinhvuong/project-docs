@@ -28,4 +28,4 @@ def project_type_template_dir(project_type):
     return TEMPLATE_DIR / project_type
 
 
-APP_SECRET_KEY = 'project-docs-secret'
+APP_SECRET_KEY = 'project-docs-development-key'

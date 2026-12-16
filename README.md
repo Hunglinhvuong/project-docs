@@ -79,3 +79,156 @@ pytest -q
 ## 12. Tên file tài liệu sinh ra
 - File được lưu và tải về theo định dạng `<tên file template không gồm .docx>_<tên viết tắt dự án>_vNNN.docx`.
 - Ví dụ: `a07. TTr-PD_PATKTuyen_testproject_v001.docx`.
+
+## 13. Deploy trên Ubuntu cho mạng nội bộ
+
+Hướng dẫn này chạy ứng dụng trực tiếp từ repository hiện có, bằng tài khoản `ubuntu`; không chuyển mã nguồn sang `/opt` hoặc tạo user dịch vụ riêng. Gunicorn phục vụ Flask trên loopback, còn Nginx chỉ cho phép CIDR mạng LAN đã cấu hình.
+
+### Xác định CIDR LAN
+
+Trên server, chạy:
+
+```bash
+ip -4 route
+```
+
+Tìm route mạng nội bộ trên card mạng đang dùng, thường có dạng `192.168.x.0/24 dev ... scope link src 192.168.x.y`. Xác nhận đúng subnet và subnet mask với quản trị mạng/router của bạn; không dùng IP đơn lẻ hoặc đoán `/24`. Ghi lại CIDR, ví dụ `192.168.10.0/24`, rồi thay `LAN_CIDR` bên dưới bằng giá trị thực tế. Nếu người dùng truy cập qua VPN, cần thêm CIDR VPN được phép.
+
+### Cài dependencies và cấu hình secret
+
+Đăng nhập bằng user `ubuntu`, vào đúng thư mục repository đã clone và xác nhận vị trí:
+
+```bash
+cd /duong/dan/toi/project-docs
+REPO_DIR="$(pwd -P)"
+printf 'Repository: %s\n' "$REPO_DIR"
+test -f "$REPO_DIR/app.py"
+```
+
+Không chạy các lệnh sau bằng `sudo` trừ khi có `sudo` riêng trong lệnh. Đảm bảo user `ubuntu` có quyền ghi vào repository, đặc biệt `instance/`, `storage/`, `config/` và `templates_word/` (ứng dụng ghi database, hồ sơ sinh ra và các mẫu/cấu hình tải lên). Nếu repository đang thuộc user khác, đổi owner để process chạy cùng user `ubuntu` có thể ghi:
+
+```bash
+sudo chown -R ubuntu:ubuntu "$REPO_DIR"
+```
+
+Cài các gói hệ thống, tạo virtualenv trong repository và cài dependencies:
+
+```bash
+sudo apt update
+sudo apt install -y python3 python3-venv python3-pip nginx
+python3 --version
+python3 -m venv "$REPO_DIR/.venv"
+"$REPO_DIR/.venv/bin/pip" install -r "$REPO_DIR/requirements.txt"
+```
+
+Python cần từ 3.11 trở lên. Đặt secret riêng trên server (không ghi secret vào Git):
+
+```bash
+sudo install -d -o root -g root -m 0750 /etc/project-docs
+sudo sh -c 'umask 077; printf "APP_SECRET_KEY=%s\n" "$(openssl rand -hex 32)" > /etc/project-docs/project-docs.env'
+sudo chmod 600 /etc/project-docs/project-docs.env
+```
+
+### Chạy tự động bằng systemd
+
+Đảm bảo đang ở thư mục repository trong cùng terminal để `$REPO_DIR` còn giá trị. Tạo unit chạy Gunicorn bằng user `ubuntu` ngay tại repository:
+
+```bash
+sudo tee /etc/systemd/system/project-docs.service >/dev/null <<EOF
+[Unit]
+Description=Project Docs Flask application
+After=network.target
+
+[Service]
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=$REPO_DIR
+EnvironmentFile=/etc/project-docs/project-docs.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=$REPO_DIR/.venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8000 --access-logfile - --error-logfile - 'app:create_app()'
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+sudo systemctl daemon-reload
+sudo systemctl enable --now project-docs
+sudo systemctl status project-docs --no-pager
+```
+
+`EnvironmentFile` là bắt buộc; nếu thiếu file, systemd sẽ không khởi động service. Flask dev server trong `app.py` đã tắt debug và chỉ bind `127.0.0.1`; không dùng nó làm server production. Database SQLite được tạo tự động trong `instance/` khi khởi động.
+
+### Cấu hình Nginx giới hạn đúng LAN
+
+Thay `LAN_CIDR` bằng subnet đã xác định ở trên. Nginx kiểm tra nguồn truy cập, chỉ chuyển request từ CIDR được phép đến Gunicorn:
+
+```bash
+sudo tee /etc/nginx/sites-available/project-docs >/dev/null <<'EOF'
+server {
+    listen 80 default_server;
+    server_name _;
+
+    allow LAN_CIDR;
+    deny all;
+
+    location / {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+EOF
+```
+
+Thay placeholder trong file và bật site:
+
+```bash
+sudo sed -i 's/LAN_CIDR/192.168.10.0\/24/' /etc/nginx/sites-available/project-docs
+sudo ln -s /etc/nginx/sites-available/project-docs /etc/nginx/sites-enabled/project-docs
+if [ -L /etc/nginx/sites-enabled/default ]; then
+    sudo unlink /etc/nginx/sites-enabled/default
+fi
+sudo nginx -t
+sudo systemctl reload nginx
+```
+
+Trong lệnh ví dụ trên, thay `192.168.10.0/24` bằng CIDR thật của bạn. Nếu symlink ứng dụng đã tồn tại, không tạo lại; kiểm tra nó trỏ đến `sites-available/project-docs`. Lệnh trên gỡ symlink site mặc định của Nginx nếu có; nếu một site khác đang dùng `default_server` trên port 80, gỡ/chỉnh cấu hình đó trước để tránh xung đột.
+
+Nếu dùng UFW, cho phép SSH trước khi bật firewall để tránh mất kết nối quản trị; chỉ thêm HTTP từ đúng CIDR:
+
+```bash
+sudo ufw allow OpenSSH
+sudo ufw allow from 192.168.10.0/24 to any port 80 proto tcp
+sudo ufw status verbose
+```
+
+Thay CIDR mẫu bằng subnet thực. Kiểm tra các rule đang có và bảo đảm không có rule HTTP rộng hơn cho phép nguồn ngoài LAN; Nginx vẫn áp dụng `deny all` với mọi địa chỉ không thuộc CIDR. Không mở port `8000` ra LAN/Internet — Gunicorn chỉ nghe trên loopback.
+
+### Kiểm tra truy cập và log
+
+Trên server:
+
+```bash
+curl -I http://127.0.0.1:8000/
+curl -I http://127.0.0.1/
+sudo journalctl -u project-docs -n 100 --no-pager
+```
+
+Máy có IP nằm trong CIDR được phép truy cập `http://<IP-LAN-cua-server>/`; máy ngoài subnet phải nhận HTTP 403. Nên đặt DHCP reservation/IP tĩnh cho server. HTTP nội bộ không mã hóa lưu lượng; nếu dữ liệu cần bảo vệ, cấu hình HTTPS nội bộ.
+
+### Cập nhật và sao lưu
+
+Sau khi cập nhật code trong repository, cài lại dependencies nếu `requirements.txt` đổi rồi restart:
+
+```bash
+cd /duong/dan/toi/project-docs
+git pull
+.venv/bin/pip install -r requirements.txt
+sudo systemctl restart project-docs
+sudo systemctl status project-docs --no-pager
+```
+
+Sao lưu `instance/`, `storage/`, `config/` và `templates_word/` định kỳ; các thư mục này chứa database và dữ liệu được tạo/quản lý qua ứng dụng.

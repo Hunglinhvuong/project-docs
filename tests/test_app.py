@@ -60,6 +60,14 @@ def test_project_form_has_short_and_full_name_fields():
         assert 'name="project_type"' in html
 
 
+def test_app_uses_secret_key_from_environment(monkeypatch):
+    monkeypatch.setenv('APP_SECRET_KEY', 'test-secret-from-environment')
+
+    app = create_app()
+
+    assert app.config['SECRET_KEY'] == 'test-secret-from-environment'
+
+
 def test_initialize_database_migrates_legacy_projects():
     from database import db
 
